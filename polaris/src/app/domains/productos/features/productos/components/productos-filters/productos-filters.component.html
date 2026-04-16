@@ -1,0 +1,17 @@
+<form [formGroup]="filterForm" class="filter-form">
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Búsqueda</mat-label>
+    <input matInput formControlName="busqueda" placeholder="Código o nombre del producto" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Ramo</mat-label>
+    <mat-select formControlName="ramoId">
+      <mat-option [value]="null">Todos</mat-option>
+      @for (ramo of ramos; track ramo.id) {
+        <mat-option [value]="ramo.id">{{ ramo.nombre }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</form>

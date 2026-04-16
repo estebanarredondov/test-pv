@@ -1,0 +1,43 @@
+<div class="page-wrapper">
+  <!-- Encabezado + Filtros -->
+  <app-section-card>
+    <app-section-header
+      title="Coberturas"
+      subtitle="Búsqueda y listado de coberturas">
+      <button mat-stroked-button type="button" (click)="onLimpiarFiltros()">Limpiar</button>
+      <button mat-flat-button color="primary" type="button" (click)="loadCoberturas()">
+        <mat-icon>search</mat-icon>
+        Buscar
+      </button>
+    </app-section-header>
+
+    <div class="filters-section">
+      <h3 class="filters-title">Filtros</h3>
+      <app-coberturas-filters
+        #filtrosComponent
+        [ramos]="ramos"
+        [coberturaTipos]="coberturaTipos"
+        (filterChange)="onFilterChange($event)">
+      </app-coberturas-filters>
+    </div>
+  </app-section-card>
+
+  <!-- Tabla de Resultados -->
+  <app-section-card class="results-card">
+    <app-section-header title="Resultados">
+      <button mat-flat-button color="primary" type="button" (click)="onNueva()">
+        <mat-icon>add</mat-icon>
+        Nueva Cobertura
+      </button>
+    </app-section-header>
+    <app-coberturas-table
+      [items]="dataSource"
+      [totalCount]="totalCount"
+      [page]="page"
+      [pageSize]="pageSize"
+      (pageChange)="onPageChange($event)"
+      (ver)="onVer($event)"
+      (editar)="onEditar($event)">
+    </app-coberturas-table>
+  </app-section-card>
+</div>

@@ -1,0 +1,24 @@
+:host {
+  display: block;
+}
+
+.page-wrapper {
+  width: 97%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.filters-section {
+  margin-top: 0.5rem;
+  padding-top: 0;
+}
+
+.filters-title {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1e293b;
+}
+

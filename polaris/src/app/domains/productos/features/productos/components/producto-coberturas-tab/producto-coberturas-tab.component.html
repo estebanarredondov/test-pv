@@ -1,0 +1,95 @@
+<div class="tab-content">
+  <div class="tab-toolbar">
+    <button mat-stroked-button type="button" (click)="onDescargarPrecios()">
+      <mat-icon>download</mat-icon>
+      Descargar Precios
+    </button>
+    <button mat-flat-button type="button" (click)="onCargarPreciosClick()">
+      <mat-icon>upload</mat-icon>
+      Cargar Precios
+    </button>
+    <input #fileInput type="file" accept=".xlsx,.xls" class="hidden-input" (change)="onArchivoSeleccionado($event)" />
+    <button mat-flat-button color="primary" type="button" (click)="onCrear()">
+      <mat-icon>add</mat-icon>
+      Crear Cobertura
+    </button>
+  </div>
+
+  @if (resultadoCarga) {
+    <div class="resultado-carga">
+      @for (resumen of [resultadoCarga.multiasegurado, resultadoCarga.noMultiasegurado]; track resumen.hoja) {
+        <div class="resumen-hoja">
+          <h4 class="resumen-titulo">Hoja: {{ resumen.hoja }}</h4>
+          <div class="resumen-stats">
+            <span class="stat">
+              <mat-icon class="stat-icon">table_rows</mat-icon>
+              Total: {{ resumen.totalFilas }}
+            </span>
+            <span class="stat stat-ok">
+              <mat-icon class="stat-icon">check_circle</mat-icon>
+              Ok: {{ resumen.filasOk }}
+            </span>
+            <span class="stat stat-error">
+              <mat-icon class="stat-icon">error</mat-icon>
+              Con error: {{ resumen.filasConError }}
+            </span>
+          </div>
+
+          @if (resumen.errores.length > 0) {
+            <div class="errores-lista">
+              @for (error of resumen.errores; track error.fila) {
+                <div class="error-item">
+                  <span class="error-fila">Fila {{ error.fila }}</span>
+                  <span class="error-mensaje">{{ error.mensaje }}</span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <div class="table-container">
+    <table mat-table [dataSource]="coberturas">
+
+      <ng-container matColumnDef="codigoCobertura">
+        <th mat-header-cell *matHeaderCellDef>Código</th>
+        <td mat-cell *matCellDef="let row">{{ row.codigoCobertura ?? '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="cobertura">
+        <th mat-header-cell *matHeaderCellDef>Cobertura</th>
+        <td mat-cell *matCellDef="let row">{{ row.cobertura ?? '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="descripcionTipoCobertura">
+        <th mat-header-cell *matHeaderCellDef>Tipo Cobertura</th>
+        <td mat-cell *matCellDef="let row">{{ row.descripcionTipoCobertura ?? '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="descripcionParentesco">
+        <th mat-header-cell *matHeaderCellDef>Parentesco</th>
+        <td mat-cell *matCellDef="let row">{{ row.descripcionParentesco ?? '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones" stickyEnd>
+        <th mat-header-cell *matHeaderCellDef class="col-acciones"></th>
+        <td mat-cell *matCellDef="let row" class="col-acciones">
+          <button mat-icon-button matTooltip="Editar" (click)="onEditar(row)">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell no-data-cell" [attr.colspan]="displayedColumns.length">
+          No hay coberturas asociadas a este producto.
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>

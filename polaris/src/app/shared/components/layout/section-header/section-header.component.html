@@ -1,0 +1,11 @@
+<div class="section-header">
+  <div class="section-header-content">
+    <h2 class="section-title">{{ title }}</h2>
+    @if (subtitle) {
+      <p class="section-subtitle">{{ subtitle }}</p>
+    }
+  </div>
+  <div class="section-header-actions">
+    <ng-content></ng-content>
+  </div>
+</div>

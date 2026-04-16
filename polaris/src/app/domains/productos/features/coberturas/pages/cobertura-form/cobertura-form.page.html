@@ -1,0 +1,125 @@
+<div class="page-wrapper">
+  <app-section-card>
+    <app-section-header [title]="title" subtitle="Coberturas">
+      <button mat-stroked-button type="button" (click)="onVolver()">Cancelar</button>
+      <button mat-flat-button color="primary" type="button" (click)="onGuardar()">
+        <mat-icon>save</mat-icon>
+        Guardar
+      </button>
+    </app-section-header>
+
+    <form [formGroup]="form" class="form-layout">
+
+      <div class="form-section">
+        <h3 class="section-title">Datos principales</h3>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Código</mat-label>
+            <input matInput formControlName="codigo" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="field-wide">
+            <mat-label>Descripción *</mat-label>
+            <input matInput formControlName="descripcion" />
+            @if (form.controls.descripcion.hasError('required')) {
+              <mat-error>La descripción es obligatoria</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="field-wide">
+            <mat-label>Descripción Comercial</mat-label>
+            <input matInput formControlName="descripcionComercial" />
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3 class="section-title">Clasificación</h3>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Ramo</mat-label>
+            <mat-select formControlName="ramoId">
+              <mat-option [value]="null">—</mat-option>
+              @for (ramo of ramos; track ramo.id) {
+                <mat-option [value]="ramo.id">{{ ramo.descripcion }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo de Cobertura</mat-label>
+            <mat-select formControlName="coberturaTipoId">
+              <mat-option [value]="null">—</mat-option>
+              @for (tipo of coberturaTipos; track tipo.id) {
+                <mat-option [value]="tipo.id">{{ tipo.descripcion }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Clase de Cobertura</mat-label>
+            <mat-select formControlName="coberturaClaseId">
+              <mat-option [value]="null">—</mat-option>
+              @for (clase of coberturaClases; track clase.id) {
+                <mat-option [value]="clase.id">{{ clase.descripcion }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3 class="section-title">Otros datos</h3>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo Cálculo CC</mat-label>
+            <mat-select formControlName="tipoCalculoCcId">
+              <mat-option [value]="null">—</mat-option>
+              @for (tipo of tiposCalculo; track tipo.id) {
+                <mat-option [value]="tipo.id">{{ tipo.descripcion }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Código Condicionado</mat-label>
+            <input matInput formControlName="codigoCondicionado" />
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3 class="section-title">Flags</h3>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Multiasegurado</mat-label>
+            <mat-select formControlName="flagMultiasegurado">
+              @for (op of flagOpciones; track op.value) {
+                <mat-option [value]="op.value">{{ op.label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Afecta IVA</mat-label>
+            <mat-select formControlName="flagAfectaIva">
+              @for (op of flagOpciones; track op.value) {
+                <mat-option [value]="op.value">{{ op.label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Histograma</mat-label>
+            <mat-select formControlName="flagHistograma">
+              @for (op of flagOpciones; track op.value) {
+                <mat-option [value]="op.value">{{ op.label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+
+    </form>
+  </app-section-card>
+</div>

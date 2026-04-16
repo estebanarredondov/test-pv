@@ -1,0 +1,88 @@
+<div class="page-wrapper">
+  @if (cobertura) {
+    <app-section-card>
+      <app-section-header title="Detalle de Cobertura" subtitle="Coberturas">
+        <button mat-stroked-button type="button" (click)="onEditar()">
+          <mat-icon>edit</mat-icon>
+          Editar
+        </button>
+        <button mat-stroked-button type="button" (click)="onVolver()">
+          <mat-icon>arrow_back</mat-icon>
+          Volver
+        </button>
+      </app-section-header>
+
+      <div class="detail-layout">
+
+        <div class="detail-section">
+          <h3 class="section-title">Datos principales</h3>
+          <div class="detail-grid">
+            <div class="detail-field">
+              <span class="field-label">Código</span>
+              <span class="field-value">{{ cobertura.codigo ?? '—' }}</span>
+            </div>
+            <div class="detail-field field-wide">
+              <span class="field-label">Descripción</span>
+              <span class="field-value">{{ cobertura.descripcion ?? '—' }}</span>
+            </div>
+            <div class="detail-field field-wide">
+              <span class="field-label">Descripción Comercial</span>
+              <span class="field-value">{{ cobertura.descripcionComercial ?? '—' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3 class="section-title">Clasificación</h3>
+          <div class="detail-grid">
+            <div class="detail-field">
+              <span class="field-label">Ramo</span>
+              <span class="field-value">{{ cobertura.ramo ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Tipo de Cobertura</span>
+              <span class="field-value">{{ cobertura.coberturaTipo ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Clase de Cobertura</span>
+              <span class="field-value">{{ cobertura.coberturaClase ?? '—' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3 class="section-title">Otros datos</h3>
+          <div class="detail-grid">
+            <div class="detail-field">
+              <span class="field-label">Tipo Cálculo CC</span>
+              <span class="field-value">{{ cobertura.tipoCalculoCc ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Código Condicionado</span>
+              <span class="field-value">{{ cobertura.codigoCondicionado ?? '—' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3 class="section-title">Flags</h3>
+          <div class="detail-grid">
+            <div class="detail-field">
+              <span class="field-label">Multiasegurado</span>
+              <span class="field-value">{{ flagLabel(cobertura.flagMultiasegurado) }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Afecta IVA</span>
+              <span class="field-value">{{ flagLabel(cobertura.flagAfectaIva) }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Histograma</span>
+              <span class="field-value">{{ flagLabel(cobertura.flagHistograma) }}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </app-section-card>
+  }
+</div>

@@ -1,0 +1,54 @@
+/* Temas Predefinidos Disponibles:
+   - indigo-pink.css
+   - deeppurple-amber.css
+   - pink-bluegrey.css
+   - purple-green.css
+*/
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+@import "app/shared/components/layout/layout.styles.css";
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Clases de utilidad globales */
+.spacer {
+  flex: 1 1 auto;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* -----------------------------------------------------------------------
+   Snackbar — colores semánticos para NotificationService
+   Se aplican via panelClass en MatSnackBarConfig.
+   El selector doble (.mat-mdc-snack-bar-container.snack-*)
+   es necesario para superar la especificidad de los estilos MDC.
+----------------------------------------------------------------------- */
+.mat-mdc-snack-bar-container.snack-success {
+  --mdc-snackbar-container-color: #2e7d32;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #a5d6a7;
+}
+
+.mat-mdc-snack-bar-container.snack-error {
+  --mdc-snackbar-container-color: #c62828;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ef9a9a;
+}
+
+.mat-mdc-snack-bar-container.snack-warning {
+  --mdc-snackbar-container-color: #e65100;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffcc80;
+}
+
+.mat-mdc-snack-bar-container.snack-info {
+  --mdc-snackbar-container-color: #1565c0;
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #90caf9;
+}
+

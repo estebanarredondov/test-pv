@@ -1,0 +1,48 @@
+<div class="page-wrapper">
+  <app-section-card>
+    <app-section-header [title]="title" subtitle="Productos">
+      <button mat-stroked-button type="button" (click)="onVolver()">Cancelar</button>
+      @if (selectedTabIndex === 0 && mode === 'editar') {
+        <button mat-stroked-button type="button" [disabled]="loading$ | async" (click)="onClonarProducto()">
+          <mat-icon>content_copy</mat-icon>
+          Clonar Producto
+        </button>
+        <button mat-stroked-button type="button" [disabled]="loading$ | async" (click)="onExportarGastos()">
+          <mat-icon>download</mat-icon>
+          Exportar Gastos
+        </button>
+        <button mat-flat-button type="button" [disabled]="loading$ | async" (click)="onCargarGastosClick()">
+          <mat-icon>upload</mat-icon>
+          Cargar Gastos
+        </button>
+      }
+      @if (selectedTabIndex === 0) {
+        <button mat-flat-button color="primary" type="button" [disabled]="loading$ | async" (click)="onGuardar()">
+          <mat-icon>save</mat-icon>
+          Guardar
+        </button>
+      }
+    </app-section-header>
+
+    <mat-tab-group class="tabs" [(selectedIndex)]="selectedTabIndex">
+      <mat-tab label="Información de Producto">
+        <app-producto-info-tab [productoVersionId]="productoVersionId" [mode]="mode" (productoIdLoaded)="onProductoIdLoaded($event)" />
+      </mat-tab>
+      <mat-tab label="Coberturas" [disabled]="mode === 'crear'">
+        <ng-template matTabContent>
+          @if (productoId) {
+            <app-producto-coberturas-tab [productoId]="productoId" />
+          }
+        </ng-template>
+      </mat-tab>
+      <mat-tab label="Alternativas de Inversión" [disabled]="mode === 'crear'">
+        <ng-template matTabContent>
+          @if (productoId) {
+            <app-producto-alternativas-inversion-tab [productoId]="productoId" />
+          }
+        </ng-template>
+      </mat-tab>
+    </mat-tab-group>
+
+  </app-section-card>
+</div>

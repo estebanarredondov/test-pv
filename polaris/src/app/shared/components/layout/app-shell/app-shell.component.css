@@ -1,0 +1,50 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-toolbar {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  gap: 8px;
+}
+
+.app-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  margin-right: 16px;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+}
+
+.nav-btn {
+  color: white !important;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.dev-badge {
+  padding: 0.3rem 0.7rem;
+  background: rgba(255, 193, 7, 0.2);
+  border: 1px solid rgba(255, 193, 7, 0.5);
+  border-radius: 20px;
+  color: #ffc107;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+}

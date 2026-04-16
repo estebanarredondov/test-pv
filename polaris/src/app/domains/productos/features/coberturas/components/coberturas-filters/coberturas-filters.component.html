@@ -1,0 +1,27 @@
+<form [formGroup]="filterForm" class="filter-form">
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Búsqueda</mat-label>
+    <input matInput formControlName="busqueda" placeholder="Código o descripción" />
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Ramo</mat-label>
+    <mat-select formControlName="ramoId">
+      <mat-option [value]="null">Todos</mat-option>
+      @for (ramo of ramos; track ramo.id) {
+        <mat-option [value]="ramo.id">{{ ramo.descripcion }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="filter-field">
+    <mat-label>Tipo de cobertura</mat-label>
+    <mat-select formControlName="coberturaTipoId">
+      <mat-option [value]="null">Todos</mat-option>
+      @for (tipo of coberturaTipos; track tipo.id) {
+        <mat-option [value]="tipo.id">{{ tipo.descripcion }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</form>

@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx @angular/cli@19 new polaris --routing=true --style=css --standalone=true --skip-git=true --skip-tests=false --no-interactive)",
+      "Bash(npm install:*)"
+    ]
+  }
+}

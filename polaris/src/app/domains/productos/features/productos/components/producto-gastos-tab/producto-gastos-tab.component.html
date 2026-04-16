@@ -1,0 +1,48 @@
+<div class="tab-content">
+  <div class="tab-toolbar">
+    <button mat-stroked-button type="button" (click)="onExportarGastos()">
+      <mat-icon>download</mat-icon>
+      Exportar Gastos
+    </button>
+    <button mat-flat-button type="button" (click)="onCargarGastosClick()">
+      <mat-icon>upload</mat-icon>
+      Cargar Gastos
+    </button>
+    <input #fileInput type="file" accept=".xlsx,.xls" class="hidden-input" (change)="onArchivoSeleccionado($event)" />
+  </div>
+
+  @if (resultadoCarga) {
+    <div class="resultado-carga">
+      @for (resumen of resumenes; track resumen.hoja) {
+        <div class="resumen-hoja">
+          <h4 class="resumen-titulo">Hoja: {{ resumen.hoja ?? '—' }}</h4>
+          <div class="resumen-stats">
+            <span class="stat">
+              <mat-icon class="stat-icon">table_rows</mat-icon>
+              Total: {{ resumen.totalFilas }}
+            </span>
+            <span class="stat stat-ok">
+              <mat-icon class="stat-icon">check_circle</mat-icon>
+              Ok: {{ resumen.filasOk }}
+            </span>
+            <span class="stat stat-error">
+              <mat-icon class="stat-icon">error</mat-icon>
+              Con error: {{ resumen.filasConError }}
+            </span>
+          </div>
+
+          @if (resumen.errores && resumen.errores.length > 0) {
+            <div class="errores-lista">
+              @for (error of resumen.errores; track error.fila) {
+                <div class="error-item">
+                  <span class="error-fila">Fila {{ error.fila }}</span>
+                  <span class="error-mensaje">{{ error.mensaje }}</span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

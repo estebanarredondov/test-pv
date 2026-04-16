@@ -1,0 +1,182 @@
+<div class="page-wrapper">
+  @if (producto) {
+    <app-section-card>
+      <app-section-header title="Detalle de Producto" subtitle="Productos">
+        <button mat-stroked-button type="button" (click)="onEditar()">
+          <mat-icon>edit</mat-icon>
+          Editar
+        </button>
+        <button mat-stroked-button type="button" (click)="onVolver()">
+          <mat-icon>arrow_back</mat-icon>
+          Volver
+        </button>
+      </app-section-header>
+
+      <div class="detail-layout">
+
+        <div class="detail-section">
+          <h3 class="section-title">Datos principales</h3>
+          <div class="detail-grid">
+            <div class="detail-field">
+              <span class="field-label">Código</span>
+              <span class="field-value">{{ producto.codigo ?? '—' }}</span>
+            </div>
+            <div class="detail-field field-wide">
+              <span class="field-label">Descripción</span>
+              <span class="field-value">{{ producto.descripcion ?? '—' }}</span>
+            </div>
+            <div class="detail-field field-wide">
+              <span class="field-label">Descripción Comercial</span>
+              <span class="field-value">{{ producto.descripcionComercial ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Ramo</span>
+              <span class="field-value">{{ producto.ramo ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Tipo de Producto</span>
+              <span class="field-value">{{ producto.tipoProducto ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Clasificación</span>
+              <span class="field-value">{{ producto.clasificacionProducto ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Línea de Producto</span>
+              <span class="field-value">{{ producto.lineaProducto ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Versión</span>
+              <span class="field-value">{{ producto.version }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3 class="section-title">Vigencia</h3>
+          <div class="detail-grid">
+            <div class="detail-field">
+              <span class="field-label">Inicio Vigente Venta</span>
+              <span class="field-value">
+                {{ producto.fechaInicioVigenteVenta ? (producto.fechaInicioVigenteVenta | date:'dd/MM/yyyy') : '—' }}
+              </span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Fin Vigente Venta</span>
+              <span class="field-value">
+                {{ producto.fechaFinVigenteVenta ? (producto.fechaFinVigenteVenta | date:'dd/MM/yyyy') : '—' }}
+              </span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Vigente Venta</span>
+              <span class="field-value">{{ flagLabel(producto.flagVigenteVenta) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3 class="section-title">Configuración Financiera</h3>
+          <div class="detail-grid">
+            <div class="detail-field">
+              <span class="field-label">Tipo de Unidad</span>
+              <span class="field-value">{{ producto.tipoUnidad ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Prima Mínima Anual</span>
+              <span class="field-value">{{ producto.primaMinimaAnual ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Años Pago Mínimo</span>
+              <span class="field-value">{{ producto.anosPagoMinimo ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Días Plazo Gracia</span>
+              <span class="field-value">{{ producto.diasPlazoGracia ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Plazo Mínimo Temporal</span>
+              <span class="field-value">{{ producto.plazoMinimoTemporal ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Plazo Máximo Temporal</span>
+              <span class="field-value">{{ producto.plazoMaximoTemporal ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Tasa Proyección Póliza</span>
+              <span class="field-value">{{ producto.tasaProyeccionPoliza ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Tipo Gastos Administración</span>
+              <span class="field-value">{{ producto.tipoGastosAdministracion ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Devengo Moneda Tipo</span>
+              <span class="field-value">{{ producto.devengoMonedaTipoId ?? '—' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3 class="section-title">Rescate</h3>
+          <div class="detail-grid">
+            <div class="detail-field">
+              <span class="field-label">Años Plazo Rescate Parcial</span>
+              <span class="field-value">{{ producto.anosPlazoRescateParcial ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">% Rescate Parcial</span>
+              <span class="field-value">{{ producto.porcentajeRescateParcial ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Cargo Rescate Aplicación</span>
+              <span class="field-value">{{ producto.cargoRescateAplicacionId ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Cálculo Rescate Tipo</span>
+              <span class="field-value">{{ producto.calculoRescateTipoId ?? '—' }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Máximo Rescates Parciales</span>
+              <span class="field-value">{{ producto.maximoRescatesParciales ?? '—' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3 class="section-title">Flags</h3>
+          <div class="detail-grid">
+            <div class="detail-field">
+              <span class="field-label">Emite Proyección</span>
+              <span class="field-value">{{ flagLabel(producto.flagEmiteProyeccion) }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Segmenta Cuenta</span>
+              <span class="field-value">{{ flagLabel(producto.flagSegmentaCuenta) }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Rescate Anticipado</span>
+              <span class="field-value">{{ flagLabel(producto.flagRescateAnticipado) }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Suscripción</span>
+              <span class="field-value">{{ flagLabel(producto.flagSuscripcion) }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Requiere Cuota Inicial</span>
+              <span class="field-value">{{ flagLabel(producto.flagRequiereCuotaInicial) }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">No Devengo</span>
+              <span class="field-value">{{ boolLabel(producto.flagNoDevengo) }}</span>
+            </div>
+            <div class="detail-field">
+              <span class="field-label">Descuento VP</span>
+              <span class="field-value">{{ boolLabel(producto.flagDescuentoVp) }}</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </app-section-card>
+  }
+</div>

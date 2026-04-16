@@ -1,0 +1,61 @@
+<table mat-table [dataSource]="items">
+
+  <ng-container matColumnDef="codigo">
+    <th mat-header-cell *matHeaderCellDef>Código</th>
+    <td mat-cell *matCellDef="let row">{{ row.codigo }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="descripcion">
+    <th mat-header-cell *matHeaderCellDef>Descripción</th>
+    <td mat-cell *matCellDef="let row">{{ row.descripcion }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="descripcionComercial">
+    <th mat-header-cell *matHeaderCellDef>Descripción Comercial</th>
+    <td mat-cell *matCellDef="let row">{{ row.descripcionComercial }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="coberturaTipo">
+    <th mat-header-cell *matHeaderCellDef>Tipo</th>
+    <td mat-cell *matCellDef="let row">{{ row.coberturaTipo }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="coberturaClase">
+    <th mat-header-cell *matHeaderCellDef>Clase</th>
+    <td mat-cell *matCellDef="let row">{{ row.coberturaClase }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="ramo">
+    <th mat-header-cell *matHeaderCellDef>Ramo</th>
+    <td mat-cell *matCellDef="let row">{{ row.ramo }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="acciones" stickyEnd>
+    <th mat-header-cell *matHeaderCellDef class="col-acciones"></th>
+    <td mat-cell *matCellDef="let row" class="col-acciones">
+      <button mat-icon-button matTooltip="Ver" (click)="ver.emit(row)">
+        <mat-icon>visibility</mat-icon>
+      </button>
+      <button mat-icon-button matTooltip="Editar" (click)="editar.emit(row)">
+        <mat-icon>edit</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell no-data-cell" [attr.colspan]="displayedColumns.length">
+      No se encontraron coberturas con los filtros aplicados.
+    </td>
+  </tr>
+</table>
+
+<mat-paginator
+  [length]="totalCount"
+  [pageSize]="pageSize"
+  [pageIndex]="page"
+  [pageSizeOptions]="[10, 25, 50]"
+  (page)="onPageChange($event)"
+  showFirstLastButtons />

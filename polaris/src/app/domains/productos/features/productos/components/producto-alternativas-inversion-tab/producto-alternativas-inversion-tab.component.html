@@ -1,0 +1,63 @@
+<div class="tab-content">
+  <div class="tab-toolbar">
+    <button mat-flat-button color="primary" type="button" (click)="onCrear()">
+      <mat-icon>add</mat-icon>
+      Crear Alternativa
+    </button>
+  </div>
+
+  <div class="table-container">
+    <table mat-table [dataSource]="alternativas">
+
+      <ng-container matColumnDef="descripcionAlternativaInversion">
+        <th mat-header-cell *matHeaderCellDef>Alternativa de Inversión</th>
+        <td mat-cell *matCellDef="let row">{{ row.descripcionAlternativaInversion ?? '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="tasaGarantizadaMinima">
+        <th mat-header-cell *matHeaderCellDef>Tasa Mín.</th>
+        <td mat-cell *matCellDef="let row">{{ row.tasaGarantizadaMinima ?? '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="tasaGarantizadaMaxima">
+        <th mat-header-cell *matHeaderCellDef>Tasa Máx.</th>
+        <td mat-cell *matCellDef="let row">{{ row.tasaGarantizadaMaxima ?? '—' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="fechaInicioVigencia">
+        <th mat-header-cell *matHeaderCellDef>Inicio Vigencia</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.fechaInicioVigencia ? (row.fechaInicioVigencia | date:'dd/MM/yyyy') : '—' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="fechaFinVigencia">
+        <th mat-header-cell *matHeaderCellDef>Fin Vigencia</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.fechaFinVigencia ? (row.fechaFinVigencia | date:'dd/MM/yyyy') : '—' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones" stickyEnd>
+        <th mat-header-cell *matHeaderCellDef class="col-acciones"></th>
+        <td mat-cell *matCellDef="let row" class="col-acciones">
+          <button mat-icon-button matTooltip="Editar" (click)="onEditar(row)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button matTooltip="Eliminar" color="warn" (click)="onEliminar(row)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell no-data-cell" [attr.colspan]="displayedColumns.length">
+          No hay alternativas de inversión asociadas a este producto.
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>

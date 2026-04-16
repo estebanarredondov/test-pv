@@ -1,0 +1,15 @@
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 420px;
+  padding-top: 8px;
+}
+
+.field-full {
+  width: 100%;
+}
+
+mat-dialog-content {
+  overflow-y: auto;
+}

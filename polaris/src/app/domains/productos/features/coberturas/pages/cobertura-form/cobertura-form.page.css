@@ -1,0 +1,46 @@
+:host {
+  display: block;
+}
+
+.page-wrapper {
+  width: 97%;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.section-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.form-row mat-form-field {
+  flex: 1 1 220px;
+  min-width: 200px;
+}
+
+.form-row .field-wide {
+  flex: 2 1 320px;
+}

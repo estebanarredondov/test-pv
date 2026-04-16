@@ -1,0 +1,135 @@
+<h2 mat-dialog-title>{{ title }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="dialog-form">
+
+    <div class="form-section">
+      <p class="section-label">Alternativa de Inversión</p>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="field-full">
+          <mat-label>Alternativa de Inversión</mat-label>
+          <mat-select formControlName="alternativaInversionId">
+            @for (a of parametros.alternativasInversion; track a.id) {
+              <mat-option [value]="a.id">{{ a.descripcion }}</mat-option>
+            }
+          </mat-select>
+          @if (form.controls.alternativaInversionId.invalid && form.controls.alternativaInversionId.touched) {
+            <mat-error>Seleccione una alternativa de inversión</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <p class="section-label">Tasas</p>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Valor Fijo</mat-label>
+          <input matInput type="number" formControlName="valorFijo" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Tasa Garantizada Mínima</mat-label>
+          <input matInput type="number" formControlName="tasaGarantizadaMinima" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Tasa Garantizada Máxima</mat-label>
+          <input matInput type="number" formControlName="tasaGarantizadaMaxima" />
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Valor Descuento Tasa</mat-label>
+          <input matInput type="number" formControlName="valorDescuentoTasa" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Tasa Proyección Cotización</mat-label>
+          <input matInput type="number" formControlName="tasaProyeccionCotizacion" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Tasa Proyección Cotización Real</mat-label>
+          <input matInput type="number" formControlName="tasaProyeccionCotizacionReal" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <p class="section-label">Vigencia</p>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha Inicio Vigencia</mat-label>
+          <input matInput type="date" formControlName="fechaInicioVigencia" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha Fin Vigencia</mat-label>
+          <input matInput type="date" formControlName="fechaFinVigencia" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <p class="section-label">Referencias</p>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Fondo Mutuo ID</mat-label>
+          <input matInput type="number" formControlName="fondoMutuoId" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Tipo Unidad ID</mat-label>
+          <input matInput type="number" formControlName="tipoUnidadId" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <p class="section-label">Recargo Rescate</p>
+      <div class="form-row form-row-checkbox">
+        <mat-checkbox formControlName="recargoRescate">Aplica recargo rescate</mat-checkbox>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Unidad Recargo Rescate ID</mat-label>
+          <input matInput type="number" formControlName="unidadRecargoRescateId" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Valor Recargo Rescate</mat-label>
+          <input matInput type="number" formControlName="valorRecargoRescate" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <p class="section-label">Recargo Distribución</p>
+      <div class="form-row form-row-checkbox">
+        <mat-checkbox formControlName="recargoDistribucion">Aplica recargo distribución</mat-checkbox>
+      </div>
+      <div class="form-row">
+        <mat-form-field appearance="outline">
+          <mat-label>Unidad Recargo Distribución ID</mat-label>
+          <input matInput type="number" formControlName="unidadRecargoDistribucionId" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Valor Recargo Distribución</mat-label>
+          <input matInput type="number" formControlName="valorRecargoDistribucion" />
+        </mat-form-field>
+      </div>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-stroked-button type="button" (click)="onCancelar()">Cancelar</button>
+  <button mat-flat-button color="primary" type="button" (click)="onGuardar()">
+    <mat-icon>save</mat-icon>
+    Guardar
+  </button>
+</mat-dialog-actions>

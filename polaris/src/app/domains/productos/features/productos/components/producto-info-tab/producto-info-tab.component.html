@@ -1,0 +1,317 @@
+<form [formGroup]="form" class="form-layout">
+
+  <div class="form-section">
+    <h3 class="section-title">Datos principales</h3>
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Código</mat-label>
+        <input matInput formControlName="codigo" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field-wide">
+        <mat-label>Descripción</mat-label>
+        <input matInput formControlName="descripcion" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field-wide">
+        <mat-label>Descripción Comercial</mat-label>
+        <input matInput formControlName="descripcionComercial" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Ramo *</mat-label>
+        <mat-select formControlName="ramoId">
+          <mat-option [value]="null">—</mat-option>
+          @for (ramo of ramos; track ramo.id) {
+            <mat-option [value]="ramo.id">{{ ramo.descripcion }}</mat-option>
+          }
+        </mat-select>
+        @if (form.controls.ramoId.hasError('required')) {
+          <mat-error>El ramo es obligatorio</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Tipo de Producto</mat-label>
+        <mat-select formControlName="productoClasificacionId">
+          <mat-option [value]="null">—</mat-option>
+          @for (tipo of productosTipo; track tipo.id) {
+            <mat-option [value]="tipo.id">{{ tipo.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Clasificación</mat-label>
+        <mat-select formControlName="productoClasificacionId">
+          <mat-option [value]="null">—</mat-option>
+          @for (cls of productosClasificacion; track cls.id) {
+            <mat-option [value]="cls.id">{{ cls.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Línea de Producto</mat-label>
+        <input matInput type="number" formControlName="lineaProducto" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Versión *</mat-label>
+        <input matInput type="number" formControlName="version" [readonly]="mode === 'editar'" />
+        @if (form.controls.version.hasError('required')) {
+          <mat-error>La versión es obligatoria</mat-error>
+        }
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3 class="section-title">Vigencia</h3>
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Inicio Vigente Venta</mat-label>
+        <input matInput type="date" formControlName="fechaInicioVigenteVenta" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Fin Vigente Venta</mat-label>
+        <input matInput type="date" formControlName="fechaFinVigenteVenta" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Vigente Venta</mat-label>
+        <mat-select formControlName="flagVigenteVenta">
+          @for (op of flagOpciones; track op.label) {
+            <mat-option [value]="op.value">{{ op.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3 class="section-title">Configuración Financiera</h3>
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Tipo de Unidad</mat-label>
+        <mat-select formControlName="tipoUnidadId">
+          <mat-option [value]="null">—</mat-option>
+          @for (tu of tiposUnidad; track tu.id) {
+            <mat-option [value]="tu.id">{{ tu.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Prima Mínima Anual</mat-label>
+        <input matInput type="number" formControlName="primaMinimaAnual" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Años Pago Mínimo</mat-label>
+        <input matInput type="number" formControlName="anosPagoMinimo" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Días Plazo Gracia</mat-label>
+        <input matInput type="number" formControlName="diasPlazoGracia" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Tasa Proyección Póliza</mat-label>
+        <input matInput type="number" formControlName="tasaProyeccionPoliza" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Tipo Gastos Administración</mat-label>
+        <mat-select formControlName="tipoGastosAdministracionId">
+          <mat-option [value]="null">—</mat-option>
+          @for (tga of tiposGastosAdministracion; track tga.id) {
+            <mat-option [value]="tga.id">{{ tga.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Devengo Moneda Tipo</mat-label>
+        <mat-select formControlName="devengoMonedaTipoId">
+          <mat-option [value]="null">—</mat-option>
+          @for (tu of tiposUnidad; track tu.id) {
+            <mat-option [value]="tu.id">{{ tu.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3 class="section-title">Temporales</h3>
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Plazo Mínimo Temporal</mat-label>
+        <input matInput type="number" formControlName="plazoMinimoTemporal" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Plazo Máximo Temporal</mat-label>
+        <input matInput type="number" formControlName="plazoMaximoTemporal" />
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3 class="section-title">Rescate</h3>
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Años Plazo Rescate Parcial</mat-label>
+        <input matInput type="number" formControlName="anosPlazoRescateParcial" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>% Rescate Parcial</mat-label>
+        <input matInput type="number" formControlName="porcentajeRescateParcial" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cargo Rescate Aplicación</mat-label>
+        <mat-select formControlName="cargoRescateAplicacionId">
+          <mat-option [value]="null">—</mat-option>
+          @for (cra of cargosRescateAplicacion; track cra.id) {
+            <mat-option [value]="cra.id">{{ cra.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Cálculo Rescate Tipo</mat-label>
+        <mat-select formControlName="calculoRescateTipoId">
+          <mat-option [value]="null">—</mat-option>
+          @for (crt of calculosRescateTipo; track crt.id) {
+            <mat-option [value]="crt.id">{{ crt.descripcion }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Máximo Rescates Parciales</mat-label>
+        <input matInput type="number" formControlName="maximoRescatesParciales" />
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3 class="section-title">Flags</h3>
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Emite Proyección</mat-label>
+        <mat-select formControlName="flagEmiteProyeccion">
+          @for (op of flagOpciones; track op.label) {
+            <mat-option [value]="op.value">{{ op.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Segmenta Cuenta</mat-label>
+        <mat-select formControlName="flagSegmentaCuenta">
+          @for (op of flagOpciones; track op.label) {
+            <mat-option [value]="op.value">{{ op.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Rescate Anticipado</mat-label>
+        <mat-select formControlName="flagRescateAnticipado">
+          @for (op of flagOpciones; track op.label) {
+            <mat-option [value]="op.value">{{ op.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Suscripción</mat-label>
+        <mat-select formControlName="flagSuscripcion">
+          @for (op of flagOpciones; track op.label) {
+            <mat-option [value]="op.value">{{ op.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Requiere Cuota Inicial</mat-label>
+        <mat-select formControlName="flagRequiereCuotaInicial">
+          @for (op of flagOpciones; track op.label) {
+            <mat-option [value]="op.value">{{ op.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>No Devengo</mat-label>
+        <mat-select formControlName="flagNoDevengo">
+          @for (op of boolOpciones; track op.label) {
+            <mat-option [value]="op.value">{{ op.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Descuento VP</mat-label>
+        <mat-select formControlName="flagDescuentoVp">
+          @for (op of boolOpciones; track op.label) {
+            <mat-option [value]="op.value">{{ op.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+
+  @if (mode === 'editar') {
+    <input #fileInputGastos type="file" accept=".xlsx,.xls" class="hidden-input" (change)="onArchivoGastosSeleccionado($event)" />
+
+    @if (resultadoCargaGastos) {
+      <div class="form-section">
+        <h3 class="section-title">Resultado carga de Gastos</h3>
+        <div class="resultado-carga">
+          @for (resumen of resumenesGastos; track resumen.hoja) {
+            <div class="resumen-hoja">
+              <h4 class="resumen-titulo">Hoja: {{ resumen.hoja ?? '—' }}</h4>
+              <div class="resumen-stats">
+                <span class="stat">
+                  <mat-icon class="stat-icon">table_rows</mat-icon>
+                  Total: {{ resumen.totalFilas }}
+                </span>
+                <span class="stat stat-ok">
+                  <mat-icon class="stat-icon">check_circle</mat-icon>
+                  Ok: {{ resumen.filasOk }}
+                </span>
+                <span class="stat stat-error">
+                  <mat-icon class="stat-icon">error</mat-icon>
+                  Con error: {{ resumen.filasConError }}
+                </span>
+              </div>
+              @if (resumen.errores && resumen.errores.length > 0) {
+                <div class="errores-lista">
+                  @for (error of resumen.errores; track error.fila) {
+                    <div class="error-item">
+                      <span class="error-fila">Fila {{ error.fila }}</span>
+                      <span class="error-mensaje">{{ error.mensaje }}</span>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+
+  @if (errorMessage) {
+    <mat-error>{{ errorMessage }}</mat-error>
+  }
+
+</form>

@@ -1,0 +1,43 @@
+<div class="page-wrapper">
+  <!-- Encabezado + Filtros Unificados -->
+  <app-section-card>
+    <app-section-header
+      title="Productos"
+      subtitle="Búsqueda y listado de productos">
+      <button mat-stroked-button color="warn" (click)="onLimpiarFiltros()">Limpiar</button>
+      <button mat-flat-button color="primary" (click)="loadProductos()">
+        <mat-icon>search</mat-icon>
+        Buscar
+      </button>
+    </app-section-header>
+
+    <div class="filters-section">
+      <h3 class="filters-title">Filtros</h3>
+      <app-productos-filters
+        #filtrosComponent
+        [ramos]="ramos"
+        (filterChange)="onFilterChange($event)">
+      </app-productos-filters>
+    </div>
+  </app-section-card>
+
+  <!-- Tabla de Resultados -->
+  <app-section-card class="results-card">
+    <app-section-header title="Resultados">
+      <button mat-flat-button color="primary" (click)="onNuevo()">
+        <mat-icon>add</mat-icon>
+        Nuevo Producto
+      </button>
+
+    </app-section-header>
+    <app-productos-table
+      [productos]="dataSource"
+      [totalCount]="totalCount"
+      [page]="page"
+      [pageSize]="pageSize"
+      (pageChange)="onPageChange($event)"
+      (ver)="onVer($event)"
+      (editar)="onEditar($event)">
+    </app-productos-table>
+  </app-section-card>
+</div>
